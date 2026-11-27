@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_538db5475d20055f01f05d0cb8a2fd70 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_538db5475d20055f01f05d0cb8a2fd70" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_538db5475d20055f01f05d0cb8a2fd70 = L.map(
+                "map_538db5475d20055f01f05d0cb8a2fd70",
+                {
+                    center: [-5.5, -51.99999999999999],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_43e6b5f4ff4bb09edb8a22bc6d947cbd = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_43e6b5f4ff4bb09edb8a22bc6d947cbd.addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var choropleth_6b242cef54ce587f12691d83a00dcc75 = L.featureGroup(
+                {
+}
+            );
+        
+    
+        function geo_json_690684277fef905c98c6608125d7d179_styler(feature) {
+            switch(feature.id) {
+                case "0": case "1": case "2": case "5": case "6": case "7": case "8": case "9": case "11": case "12": case "13": case "14": case "16": case "17": case "18": case "19": case "21": case "23": case "27": case "31": case "32": case "38": case "43": case "51": case "55": case "56": 
+                    return {"color": "black", "fillColor": "#ffffb2", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+                case "3": case "45": 
+                    return {"color": "black", "fillColor": "#f03b20", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+                case "20": case "22": case "25": case "29": case "35": case "41": case "44": case "47": case "50": case "57": 
+                    return {"color": "black", "fillColor": "#feb24c", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+                case "24": case "40": case "49": case "52": case "53": 
+                    return {"color": "black", "fillColor": "#fd8d3c", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+                case "30": case "39": case "46": case "48": 
+                    return {"color": "black", "fillColor": "#bd0026", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+                default:
+                    return {"color": "black", "fillColor": "#fed976", "fillOpacity": 0.8, "opacity": 0.4, "weight": 1};
+            }
+        }
+
+        function geo_json_690684277fef905c98c6608125d7d179_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_690684277fef905c98c6608125d7d179 = L.geoJson(null, {
+                onEachFeature: geo_json_690684277fef905c98c6608125d7d179_onEachFeature,
+            
+                style: geo_json_690684277fef905c98c6608125d7d179_styler,
+            ...{
+}
+        });
+
+        function geo_json_690684277fef905c98c6608125d7d179_add (data) {
+            geo_json_690684277fef905c98c6608125d7d179
+                .addData(data);
+        }
+            geo_json_690684277fef905c98c6608125d7d179_add({"features": [{"geometry": {"coordinates": [[[-54.84802007295825, -3.002403143811197], [-56.0, -3.711645315174323], [-56.0, -2.0], [-54.70622985731794, -2.0], [-54.84802007295825, -3.002403143811197]]], "type": "Polygon"}, "id": "0", "properties": {"cod_mun": 1500001}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.83894770259269, -5.072699738302936], [-55.28312567091532, -5.7088352456772], [-55.53133969339305, -6.138657327805247], [-56.0, -6.306540802576899], [-56.0, -4.973799044267899], [-55.83894770259269, -5.072699738302936]]], "type": "Polygon"}, "id": "1", "properties": {"cod_mun": 1500002}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.53133969339305, -6.138657327805247], [-55.21707909595191, -6.639061419635579], [-55.51664250376652, -7.024016597710842], [-56.0, -6.985477718561], [-56.0, -6.306540802576899], [-55.53133969339305, -6.138657327805247]]], "type": "Polygon"}, "id": "2", "properties": {"cod_mun": 1500003}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.35265607445034, -3.473631024472459], [-54.05920551141644, -4.080072920451611], [-54.065593586834765, -4.153623564736142], [-54.582331938663955, -4.671862717110844], [-54.67723304188744, -4.648588634911201], [-56.0, -3.791896179021126], [-56.0, -3.711645315174323], [-54.84802007295825, -3.002403143811197], [-54.35265607445034, -3.473631024472459]]], "type": "Polygon"}, "id": "3", "properties": {"cod_mun": 1500004}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.84802007295825, -3.002403143811197], [-54.70622985731794, -2.0], [-53.57913908152577, -2.0], [-53.262549905314856, -2.657733491062822], [-53.4022244897305, -3.02168141506307], [-54.35265607445034, -3.473631024472459], [-54.84802007295825, -3.002403143811197]]], "type": "Polygon"}, "id": "4", "properties": {"cod_mun": 1500005}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.51664250376652, -7.024016597710842], [-55.31115495170394, -7.381648543890767], [-56.0, -7.856222328048791], [-56.0, -6.985477718561], [-55.51664250376652, -7.024016597710842]]], "type": "Polygon"}, "id": "5", "properties": {"cod_mun": 1500006}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.31115495170394, -7.381648543890767], [-54.76390097543575, -7.520022224696502], [-54.71619078442331, -7.59848429388161], [-54.96935697243373, -8.420631113372174], [-56.0, -8.254121170058584], [-56.0, -7.856222328048791], [-55.31115495170394, -7.381648543890767]]], "type": "Polygon"}, "id": "6", "properties": {"cod_mun": 1500007}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.96935697243373, -8.420631113372174], [-54.898946181163446, -8.52731956319445], [-54.860598774017404, -9.0], [-56.0, -9.0], [-56.0, -8.254121170058584], [-54.96935697243373, -8.420631113372174]]], "type": "Polygon"}, "id": "7", "properties": {"cod_mun": 1500008}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.83894770259269, -5.072699738302936], [-54.67723304188744, -4.648588634911201], [-54.582331938663955, -4.671862717110844], [-54.576404583865134, -4.897886805173255], [-54.99923165231234, -5.668103834201871], [-55.28312567091532, -5.7088352456772], [-55.83894770259269, -5.072699738302936]]], "type": "Polygon"}, "id": "8", "properties": {"cod_mun": 1500009}, "type": "Feature"}, {"geometry": {"coordinates": [[[-56.0, -4.973799044267899], [-56.0, -3.791896179021126], [-54.67723304188744, -4.648588634911201], [-55.83894770259269, -5.072699738302936], [-56.0, -4.973799044267899]]], "type": "Polygon"}, "id": "9", "properties": {"cod_mun": 1500010}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.77717847589134, -6.772947771959778], [-55.21707909595191, -6.639061419635579], [-55.53133969339305, -6.138657327805247], [-55.28312567091532, -5.7088352456772], [-54.99923165231234, -5.668103834201871], [-54.91463895339589, -5.726658703103322], [-54.63879665110421, -6.142472210177447], [-54.672283245174185, -6.677333009188836], [-54.77717847589134, -6.772947771959778]]], "type": "Polygon"}, "id": "10", "properties": {"cod_mun": 1500011}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.672283245174185, -6.677333009188836], [-53.78317469066682, -6.693385260592883], [-53.78347310824533, -6.698920294466688], [-54.756151527894936, -7.330896701876987], [-54.77717847589134, -6.772947771959778], [-54.672283245174185, -6.677333009188836]]], "type": "Polygon"}, "id": "11", "properties": {"cod_mun": 1500012}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.51664250376652, -7.024016597710842], [-55.21707909595191, -6.639061419635579], [-54.77717847589134, -6.772947771959778], [-54.756151527894936, -7.330896701876987], [-54.76390097543575, -7.520022224696502], [-55.31115495170394, -7.381648543890767], [-55.51664250376652, -7.024016597710842]]], "type": "Polygon"}, "id": "12", "properties": {"cod_mun": 1500013}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.91463895339589, -5.726658703103322], [-54.25858350125325, -5.673649250828674], [-54.121302758853105, -5.821147538871743], [-54.15187953961112, -6.119560296727758], [-54.63879665110421, -6.142472210177447], [-54.91463895339589, -5.726658703103322]]], "type": "Polygon"}, "id": "13", "properties": {"cod_mun": 1500014}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.576404583865134, -4.897886805173255], [-54.116618527271534, -5.297689468770574], [-54.25858350125325, -5.673649250828674], [-54.91463895339589, -5.726658703103322], [-54.99923165231234, -5.668103834201871], [-54.576404583865134, -4.897886805173255]]], "type": "Polygon"}, "id": "14", "properties": {"cod_mun": 1500015}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.576404583865134, -4.897886805173255], [-54.582331938663955, -4.671862717110844], [-54.065593586834765, -4.153623564736142], [-53.351625736833526, -4.866303152590886], [-53.36239053218872, -5.321352249913883], [-53.393951877007886, -5.341947924158807], [-54.116618527271534, -5.297689468770574], [-54.576404583865134, -4.897886805173255]]], "type": "Polygon"}, "id": "15", "properties": {"cod_mun": 1500016}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.83308556557645, -6.44091711302053], [-53.61292003176662, -5.914865669465614], [-52.78481706352723, -6.513186738597622], [-53.777766273323095, -6.685319898135743], [-53.83308556557645, -6.44091711302053]]], "type": "Polygon"}, "id": "16", "properties": {"cod_mun": 1500017}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777766273323095, -6.685319898135743], [-53.78317469066682, -6.693385260592883], [-54.672283245174185, -6.677333009188836], [-54.63879665110421, -6.142472210177447], [-54.15187953961112, -6.119560296727758], [-53.83308556557645, -6.44091711302053], [-53.777766273323095, -6.685319898135743]]], "type": "Polygon"}, "id": "17", "properties": {"cod_mun": 1500018}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.25858350125325, -5.673649250828674], [-54.116618527271534, -5.297689468770574], [-53.393951877007886, -5.341947924158807], [-53.57840791508229, -5.646775663128498], [-54.121302758853105, -5.821147538871743], [-54.25858350125325, -5.673649250828674]]], "type": "Polygon"}, "id": "18", "properties": {"cod_mun": 1500019}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.756151527894936, -7.330896701876987], [-53.78347310824533, -6.698920294466688], [-53.777671747958706, -7.234175236102319], [-54.66179901183527, -7.596146646405995], [-54.71619078442331, -7.59848429388161], [-54.76390097543575, -7.520022224696502], [-54.756151527894936, -7.330896701876987]]], "type": "Polygon"}, "id": "19", "properties": {"cod_mun": 1500020}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777766273323095, -6.685319898135743], [-52.78481706352723, -6.513186738597622], [-52.714326347853756, -6.508809824710274], [-52.78378454757167, -7.363076922583833], [-53.551525057343966, -7.50890590453631], [-53.777671747958706, -7.234175236102319], [-53.78347310824533, -6.698920294466688], [-53.78317469066682, -6.693385260592883], [-53.777766273323095, -6.685319898135743]]], "type": "Polygon"}, "id": "20", "properties": {"cod_mun": 1500021}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.15187953961112, -6.119560296727758], [-54.121302758853105, -5.821147538871743], [-53.57840791508229, -5.646775663128498], [-53.61292003176662, -5.914865669465614], [-53.83308556557645, -6.44091711302053], [-54.15187953961112, -6.119560296727758]]], "type": "Polygon"}, "id": "21", "properties": {"cod_mun": 1500022}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777671747958706, -7.234175236102319], [-53.551525057343966, -7.50890590453631], [-53.61175741011002, -8.02828701119986], [-53.82373511800051, -8.07690397522816], [-54.66179901183527, -7.596146646405995], [-53.777671747958706, -7.234175236102319]]], "type": "Polygon"}, "id": "22", "properties": {"cod_mun": 1500023}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.71619078442331, -7.59848429388161], [-54.66179901183527, -7.596146646405995], [-53.82373511800051, -8.07690397522816], [-54.2324122251791, -8.457828159054555], [-54.898946181163446, -8.52731956319445], [-54.96935697243373, -8.420631113372174], [-54.71619078442331, -7.59848429388161]]], "type": "Polygon"}, "id": "23", "properties": {"cod_mun": 1500024}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.30416820030515, -8.666106758299783], [-49.98059443440033, -8.328536002555573], [-49.662762016847154, -8.204845687131161], [-48.49479637633284, -9.0], [-50.447940706472096, -9.0], [-50.30416820030515, -8.666106758299783]]], "type": "Polygon"}, "id": "24", "properties": {"cod_mun": 1500025}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.898946181163446, -8.52731956319445], [-54.2324122251791, -8.457828159054555], [-53.670840078907275, -9.0], [-54.860598774017404, -9.0], [-54.898946181163446, -8.52731956319445]]], "type": "Polygon"}, "id": "25", "properties": {"cod_mun": 1500026}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.82373511800051, -8.07690397522816], [-53.61175741011002, -8.02828701119986], [-52.713459288318546, -8.98053524600195], [-52.70867481010731, -9.0], [-53.670840078907275, -9.0], [-54.2324122251791, -8.457828159054555], [-53.82373511800051, -8.07690397522816]]], "type": "Polygon"}, "id": "26", "properties": {"cod_mun": 1500027}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.05920551141644, -4.080072920451611], [-53.07200745069514, -3.703519927779701], [-52.24110202668432, -3.846272452319641], [-52.443507291593846, -4.319364090017584], [-53.351625736833526, -4.866303152590886], [-54.065593586834765, -4.153623564736142], [-54.05920551141644, -4.080072920451611]]], "type": "Polygon"}, "id": "27", "properties": {"cod_mun": 1500028}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.393951877007886, -5.341947924158807], [-53.36239053218872, -5.321352249913883], [-52.321667922443964, -5.965652871906334], [-52.324900747487405, -6.141074831937395], [-52.714326347853756, -6.508809824710274], [-52.78481706352723, -6.513186738597622], [-53.61292003176662, -5.914865669465614], [-53.57840791508229, -5.646775663128498], [-53.393951877007886, -5.341947924158807]]], "type": "Polygon"}, "id": "28", "properties": {"cod_mun": 1500029}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.49085053583651, -7.743785417537139], [-52.07684957858599, -7.583600713626992], [-51.60976955247432, -7.945068656383233], [-51.520964777971884, -9.0], [-52.70867481010731, -9.0], [-52.713459288318546, -8.98053524600195], [-52.49085053583651, -7.743785417537139]]], "type": "Polygon"}, "id": "29", "properties": {"cod_mun": 1500030}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.713459288318546, -8.98053524600195], [-53.61175741011002, -8.02828701119986], [-53.551525057343966, -7.50890590453631], [-52.78378454757167, -7.363076922583833], [-52.49085053583651, -7.743785417537139], [-52.713459288318546, -8.98053524600195]]], "type": "Polygon"}, "id": "30", "properties": {"cod_mun": 1500031}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.330257324840744, -2.965507822097724], [-53.262549905314856, -2.657733491062822], [-53.57913908152577, -2.0], [-52.60484235773096, -2.0], [-52.330257324840744, -2.965507822097724]]], "type": "Polygon"}, "id": "31", "properties": {"cod_mun": 1500032}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.35265607445034, -3.473631024472459], [-53.4022244897305, -3.02168141506307], [-53.07200745069514, -3.703519927779701], [-54.05920551141644, -4.080072920451611], [-54.35265607445034, -3.473631024472459]]], "type": "Polygon"}, "id": "32", "properties": {"cod_mun": 1500033}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.262549905314856, -2.657733491062822], [-52.330257324840744, -2.965507822097724], [-51.875121201836556, -3.348023350169607], [-51.828247491101756, -3.545281783259419], [-51.841921294118684, -3.560909765413578], [-52.24110202668432, -3.846272452319641], [-53.07200745069514, -3.703519927779701], [-53.4022244897305, -3.02168141506307], [-53.262549905314856, -2.657733491062822]]], "type": "Polygon"}, "id": "33", "properties": {"cod_mun": 1500034}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.324900747487405, -6.141074831937395], [-51.931851198196284, -6.481161171839009], [-51.6957153555289, -7.053230812375381], [-52.07684957858599, -7.583600713626992], [-52.49085053583651, -7.743785417537139], [-52.78378454757167, -7.363076922583833], [-52.714326347853756, -6.508809824710274], [-52.324900747487405, -6.141074831937395]]], "type": "Polygon"}, "id": "34", "properties": {"cod_mun": 1500035}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.36239053218872, -5.321352249913883], [-53.351625736833526, -4.866303152590886], [-52.443507291593846, -4.319364090017584], [-52.09462254198713, -5.652588795783724], [-52.321667922443964, -5.965652871906334], [-53.36239053218872, -5.321352249913883]]], "type": "Polygon"}, "id": "35", "properties": {"cod_mun": 1500036}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.24110202668432, -3.846272452319641], [-51.841921294118684, -3.560909765413578], [-51.47785869499539, -5.143913864682414], [-51.813167354711815, -5.532600425701794], [-52.09462254198713, -5.652588795783724], [-52.443507291593846, -4.319364090017584], [-52.24110202668432, -3.846272452319641]]], "type": "Polygon"}, "id": "36", "properties": {"cod_mun": 1500037}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.875121201836556, -3.348023350169607], [-52.330257324840744, -2.965507822097724], [-52.60484235773096, -2.0], [-51.44913192552486, -2.0], [-51.875121201836556, -3.348023350169607]]], "type": "Polygon"}, "id": "37", "properties": {"cod_mun": 1500038}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.09462254198713, -5.652588795783724], [-51.813167354711815, -5.532600425701794], [-50.79776274022428, -5.912256120598141], [-50.740202552390485, -6.147094425607096], [-50.86352708460841, -6.334119927261607], [-51.931851198196284, -6.481161171839009], [-52.324900747487405, -6.141074831937395], [-52.321667922443964, -5.965652871906334], [-52.09462254198713, -5.652588795783724]]], "type": "Polygon"}, "id": "38", "properties": {"cod_mun": 1500039}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.63728724534057, -3.310827295429819], [-50.25867343935261, -3.825264660357001], [-51.828247491101756, -3.545281783259419], [-51.875121201836556, -3.348023350169607], [-51.44913192552486, -2.0], [-49.28284347806988, -2.0], [-49.63728724534057, -3.310827295429819]]], "type": "Polygon"}, "id": "39", "properties": {"cod_mun": 1500040}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.841921294118684, -3.560909765413578], [-51.828247491101756, -3.545281783259419], [-50.25867343935261, -3.825264660357001], [-50.266589477805006, -4.673481679869554], [-50.38679320013367, -4.869645829211153], [-51.47785869499539, -5.143913864682414], [-51.841921294118684, -3.560909765413578]]], "type": "Polygon"}, "id": "40", "properties": {"cod_mun": 1500041}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.6957153555289, -7.053230812375381], [-51.132437725320635, -7.292549924850514], [-51.108517324745534, -7.492064144567959], [-51.60976955247432, -7.945068656383233], [-52.07684957858599, -7.583600713626992], [-51.6957153555289, -7.053230812375381]]], "type": "Polygon"}, "id": "41", "properties": {"cod_mun": 1500042}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.6957153555289, -7.053230812375381], [-51.931851198196284, -6.481161171839009], [-50.86352708460841, -6.334119927261607], [-50.794254957399296, -7.017511507846024], [-51.132437725320635, -7.292549924850514], [-51.6957153555289, -7.053230812375381]]], "type": "Polygon"}, "id": "42", "properties": {"cod_mun": 1500043}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.39274889321879, -4.929610904099833], [-50.79776274022428, -5.912256120598141], [-51.813167354711815, -5.532600425701794], [-51.47785869499539, -5.143913864682414], [-50.38679320013367, -4.869645829211153], [-50.39274889321879, -4.929610904099833]]], "type": "Polygon"}, "id": "43", "properties": {"cod_mun": 1500044}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.38679320013367, -4.869645829211153], [-50.266589477805006, -4.673481679869554], [-49.31719335533359, -5.279009003062921], [-49.09262558505093, -5.786654814740508], [-49.88846482887278, -6.024204256128313], [-50.39274889321879, -4.929610904099833], [-50.38679320013367, -4.869645829211153]]], "type": "Polygon"}, "id": "44", "properties": {"cod_mun": 1500045}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.108517324745534, -7.492064144567959], [-50.30416820030515, -8.666106758299783], [-50.447940706472096, -9.0], [-51.520964777971884, -9.0], [-51.60976955247432, -7.945068656383233], [-51.108517324745534, -7.492064144567959]]], "type": "Polygon"}, "id": "45", "properties": {"cod_mun": 1500046}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.794254957399296, -7.017511507846024], [-50.43231704112177, -7.085999870909556], [-50.16146276524256, -7.441773333770672], [-49.98059443440033, -8.328536002555573], [-50.30416820030515, -8.666106758299783], [-51.108517324745534, -7.492064144567959], [-51.132437725320635, -7.292549924850514], [-50.794254957399296, -7.017511507846024]]], "type": "Polygon"}, "id": "46", "properties": {"cod_mun": 1500047}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.79776274022428, -5.912256120598141], [-50.39274889321879, -4.929610904099833], [-49.88846482887278, -6.024204256128313], [-50.08524094313279, -6.272471222983723], [-50.740202552390485, -6.147094425607096], [-50.79776274022428, -5.912256120598141]]], "type": "Polygon"}, "id": "47", "properties": {"cod_mun": 1500048}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.740202552390485, -6.147094425607096], [-50.08524094313279, -6.272471222983723], [-49.97640340443476, -6.582599521334639], [-50.43231704112177, -7.085999870909556], [-50.794254957399296, -7.017511507846024], [-50.86352708460841, -6.334119927261607], [-50.740202552390485, -6.147094425607096]]], "type": "Polygon"}, "id": "48", "properties": {"cod_mun": 1500049}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.52082206453053, -4.213137727419316], [-49.63728724534057, -3.310827295429819], [-49.28284347806988, -2.0], [-48.0, -2.0], [-48.0, -4.232479599546132], [-48.52082206453053, -4.213137727419316]]], "type": "Polygon"}, "id": "49", "properties": {"cod_mun": 1500050}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.63728724534057, -3.310827295429819], [-48.52082206453053, -4.213137727419316], [-48.605134234947144, -4.456078700785763], [-49.31719335533359, -5.279009003062921], [-50.266589477805006, -4.673481679869554], [-50.25867343935261, -3.825264660357001], [-49.63728724534057, -3.310827295429819]]], "type": "Polygon"}, "id": "50", "properties": {"cod_mun": 1500051}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.43231704112177, -7.085999870909556], [-49.97640340443476, -6.582599521334639], [-49.70540848991787, -6.740800164347366], [-49.769864005215716, -7.099358496938743], [-50.16146276524256, -7.441773333770672], [-50.43231704112177, -7.085999870909556]]], "type": "Polygon"}, "id": "51", "properties": {"cod_mun": 1500052}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.97640340443476, -6.582599521334639], [-50.08524094313279, -6.272471222983723], [-49.88846482887278, -6.024204256128313], [-49.09262558505093, -5.786654814740508], [-48.67477064137594, -6.069896148897218], [-49.28095337101126, -6.717961867941698], [-49.70540848991787, -6.740800164347366], [-49.97640340443476, -6.582599521334639]]], "type": "Polygon"}, "id": "52", "properties": {"cod_mun": 1500053}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.31719335533359, -5.279009003062921], [-48.605134234947144, -4.456078700785763], [-48.34674307122961, -6.093064992802034], [-48.67477064137594, -6.069896148897218], [-49.09262558505093, -5.786654814740508], [-49.31719335533359, -5.279009003062921]]], "type": "Polygon"}, "id": "53", "properties": {"cod_mun": 1500054}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.085877727729034, -7.733273695608961], [-48.71367550851514, -7.714219048940968], [-48.0, -8.97352242037091], [-48.0, -9.0], [-48.49479637633284, -9.0], [-49.662762016847154, -8.204845687131161], [-49.10627286470027, -7.744482378529653], [-49.085877727729034, -7.733273695608961]]], "type": "Polygon"}, "id": "54", "properties": {"cod_mun": 1500055}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.10627286470027, -7.744482378529653], [-49.769864005215716, -7.099358496938743], [-49.70540848991787, -6.740800164347366], [-49.28095337101126, -6.717961867941698], [-49.085877727729034, -7.733273695608961], [-49.10627286470027, -7.744482378529653]]], "type": "Polygon"}, "id": "55", "properties": {"cod_mun": 1500056}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.769864005215716, -7.099358496938743], [-49.10627286470027, -7.744482378529653], [-49.662762016847154, -8.204845687131161], [-49.98059443440033, -8.328536002555573], [-50.16146276524256, -7.441773333770672], [-49.769864005215716, -7.099358496938743]]], "type": "Polygon"}, "id": "56", "properties": {"cod_mun": 1500057}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.67477064137594, -6.069896148897218], [-48.34674307122961, -6.093064992802034], [-48.0, -6.205449326261982], [-48.0, -7.109317253703562], [-48.71367550851514, -7.714219048940968], [-49.085877727729034, -7.733273695608961], [-49.28095337101126, -6.717961867941698], [-48.67477064137594, -6.069896148897218]]], "type": "Polygon"}, "id": "57", "properties": {"cod_mun": 1500058}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.34674307122961, -6.093064992802034], [-48.605134234947144, -4.456078700785763], [-48.52082206453053, -4.213137727419316], [-48.0, -4.232479599546132], [-48.0, -6.205449326261982], [-48.34674307122961, -6.093064992802034]]], "type": "Polygon"}, "id": "58", "properties": {"cod_mun": 1500059}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.71367550851514, -7.714219048940968], [-48.0, -7.109317253703562], [-48.0, -8.97352242037091], [-48.71367550851514, -7.714219048940968]]], "type": "Polygon"}, "id": "59", "properties": {"cod_mun": 1500060}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_690684277fef905c98c6608125d7d179.addTo(choropleth_6b242cef54ce587f12691d83a00dcc75);
+        
+    
+    var color_map_b76af910347695df404d752cd36fde26 = {};
+
+    
+    color_map_b76af910347695df404d752cd36fde26.color = d3.scale.threshold()
+              .domain([32.52, 34.01993987975952, 35.51987975951904, 37.01981963927856, 38.51975951903808, 40.0196993987976, 41.519639278557115, 43.01957915831664, 44.519519038076155, 46.01945891783568, 47.519398797595194, 49.01933867735471, 50.519278557114234, 52.01921843687375, 53.519158316633266, 55.01909819639279, 56.51903807615231, 58.01897795591182, 59.518917835671346, 61.01885771543087, 62.518797595190385, 64.0187374749499, 65.51867735470942, 67.01861723446893, 68.51855711422846, 70.01849699398798, 71.5184368737475, 73.01837675350703, 74.51831663326654, 76.01825651302606, 77.51819639278557, 79.01813627254509, 80.51807615230462, 82.01801603206414, 83.51795591182365, 85.01789579158317, 86.5178356713427, 88.0177755511022, 89.51771543086173, 91.01765531062125, 92.51759519038077, 94.01753507014028, 95.5174749498998, 97.01741482965932, 98.51735470941884, 100.01729458917836, 101.51723446893789, 103.01717434869741, 104.5171142284569, 106.01705410821643, 107.51699398797595, 109.01693386773547, 110.516873747495, 112.01681362725452, 113.51675350701404, 115.01669338677354, 116.51663326653306, 118.01657314629259, 119.51651302605211, 121.01645290581163, 122.51639278557116, 124.01633266533065, 125.51627254509017, 127.0162124248497, 128.51615230460922, 130.01609218436874, 131.51603206412827, 133.0159719438878, 134.5159118236473, 136.0158517034068, 137.51579158316633, 139.01573146292586, 140.51567134268538, 142.0156112224449, 143.5155511022044, 145.01549098196392, 146.51543086172344, 148.01537074148297, 149.5153106212425, 151.01525050100201, 152.51519038076154, 154.01513026052103, 155.51507014028056, 157.01501002004008, 158.5149498997996, 160.01488977955913, 161.51482965931865, 163.01476953907817, 164.5147094188377, 166.01464929859722, 167.51458917835674, 169.01452905811624, 170.51446893787576, 172.01440881763529, 173.5143486973948, 175.01428857715433, 176.51422845691383, 178.01416833667335, 179.51410821643287, 181.0140480961924, 182.51398797595192, 184.01392785571144, 185.51386773547097, 187.0138076152305, 188.51374749498999, 190.0136873747495, 191.51362725450903, 193.01356713426856, 194.51350701402808, 196.01344689378757, 197.5133867735471, 199.01332665330662, 200.51326653306614, 202.01320641282567, 203.5131462925852, 205.0130861723447, 206.51302605210424, 208.01296593186376, 209.51290581162326, 211.01284569138278, 212.5127855711423, 214.01272545090183, 215.51266533066132, 217.01260521042084, 218.51254509018037, 220.0124849699399, 221.5124248496994, 223.01236472945894, 224.51230460921846, 226.01224448897798, 227.5121843687375, 229.01212424849703, 230.51206412825653, 232.01200400801605, 233.51194388777557, 235.01188376753507, 236.5118236472946, 238.01176352705411, 239.51170340681364, 241.01164328657316, 242.51158316633268, 244.0115230460922, 245.51146292585173, 247.01140280561125, 248.51134268537078, 250.0112825651303, 251.5112224448898, 253.01116232464932, 254.51110220440881, 256.0110420841683, 257.51098196392786, 259.01092184368736, 260.5108617234469, 262.0108016032064, 263.51074148296595, 265.01068136272545, 266.510621242485, 268.0105611222445, 269.51050100200405, 271.01044088176354, 272.51038076152304, 274.01032064128253, 275.5102605210421, 277.0102004008016, 278.51014028056113, 280.0100801603206, 281.5100200400802, 283.0099599198397, 284.5098997995992, 286.0098396793587, 287.5097795591183, 289.00971943887777, 290.50965931863726, 292.00959919839676, 293.5095390781563, 295.0094789579158, 296.50941883767536, 298.00935871743485, 299.5092985971944, 301.0092384769539, 302.50917835671345, 304.00911823647294, 305.50905811623244, 307.008997995992, 308.5089378757515, 310.00887775551104, 311.50881763527053, 313.0087575150301, 314.5086973947896, 316.00863727454913, 317.5085771543086, 319.0085170340682, 320.5084569138276, 322.00839679358717, 323.50833667334666, 325.00827655310616, 326.5082164328657, 328.0081563126252, 329.50809619238476, 331.00803607214425, 332.5079759519038, 334.0079158316633, 335.50785571142285, 337.00779559118234, 338.5077354709419, 340.0076753507014, 341.50761523046094, 343.00755511022044, 344.50749498997993, 346.0074348697395, 347.507374749499, 349.00731462925853, 350.507254509018, 352.0071943887776, 353.5071342685371, 355.0070741482966, 356.5070140280561, 358.00695390781567, 359.5068937875751, 361.00683366733466, 362.50677354709416, 364.0067134268537, 365.5066533066132, 367.0065931863727, 368.50653306613225, 370.00647294589174, 371.5064128256513, 373.0063527054108, 374.50629258517034, 376.00623246492984, 377.5061723446894, 379.0061122244489, 380.50605210420844, 382.00599198396793, 383.5059318637275, 385.005871743487, 386.5058116232465, 388.005751503006, 389.5056913827655, 391.00563126252507, 392.50557114228457, 394.0055110220441, 395.5054509018036, 397.00539078156316, 398.5053306613226, 400.00527054108215, 401.50521042084165, 403.0051503006012, 404.5050901803607, 406.00503006012025, 407.50496993987974, 409.00490981963924, 410.5048496993988, 412.0047895791583, 413.50472945891784, 415.00466933867733, 416.5046092184369, 418.0045490981964, 419.50448897795593, 421.0044288577154, 422.504368737475, 424.00430861723447, 425.504248496994, 427.0041883767535, 428.504128256513, 430.00406813627256, 431.50400801603206, 433.0039478957916, 434.5038877755511, 436.0038276553106, 437.5037675350701, 439.00370741482965, 440.50364729458914, 442.0035871743487, 443.5035270541082, 445.00346693386774, 446.50340681362724, 448.00334669338673, 449.5032865731463, 451.0032264529058, 452.50316633266533, 454.0031062124248, 455.5030460921844, 457.0029859719439, 458.5029258517034, 460.0028657314629, 461.50280561122247, 463.00274549098197, 464.5026853707415, 466.002625250501, 467.50256513026056, 469.00250501002006, 470.50244488977955, 472.0023847695391, 473.5023246492986, 475.0022645290581, 476.5022044088176, 478.00214428857714, 479.50208416833664, 481.0020240480962, 482.5019639278557, 484.00190380761524, 485.50184368737473, 487.0017835671343, 488.5017234468938, 490.0016633266533, 491.5016032064128, 493.0015430861723, 494.50148296593187, 496.00142284569137, 497.5013627254509, 499.0013026052104, 500.50124248496996, 502.00118236472946, 503.501122244489, 505.0010621242485, 506.50100200400806, 508.00094188376755, 509.5008817635271, 511.0008216432866, 512.5007615230461, 514.0007014028056, 515.5006412825651, 517.0005811623247, 518.5005210420842, 520.0004609218437, 521.5004008016032, 523.0003406813628, 524.5002805611223, 526.0002204408818, 527.5001603206413, 529.0001002004009, 530.5000400801604, 531.9999799599199, 533.4999198396794, 534.9998597194389, 536.4997995991985, 537.999739478958, 539.4996793587175, 540.999619238477, 542.4995591182366, 543.999498997996, 545.4994388777556, 546.999378757515, 548.4993186372745, 549.9992585170341, 551.4991983967935, 552.999138276553, 554.4990781563126, 555.9990180360721, 557.4989579158316, 558.9988977955912, 560.4988376753507, 561.9987775551102, 563.4987174348697, 564.9986573146293, 566.4985971943888, 567.9985370741483, 569.4984769539078, 570.9984168336673, 572.4983567134269, 573.9982965931863, 575.4982364729459, 576.9981763527054, 578.4981162324649, 579.9980561122244, 581.497995991984, 582.9979358717435, 584.497875751503, 585.9978156312625, 587.4977555110221, 588.9976953907816, 590.4976352705411, 591.9975751503006, 593.4975150300602, 594.9974549098196, 596.4973947895792, 597.9973346693387, 599.4972745490983, 600.9972144288577, 602.4971543086173, 603.9970941883768, 605.4970340681364, 606.9969739478958, 608.4969138276552, 609.9968537074149, 611.4967935871744, 612.9967334669338, 614.4966733466933, 615.996613226453, 617.4965531062123, 618.9964929859719, 620.4964328657314, 621.996372745491, 623.4963126252504, 624.99625250501, 626.4961923847695, 627.9961322645291, 629.4960721442885, 630.9960120240481, 632.4959519038076, 633.9958917835672, 635.4958316633266, 636.9957715430862, 638.4957114228457, 639.9956513026052, 641.4955911823647, 642.9955310621243, 644.4954709418838, 645.9954108216433, 647.4953507014028, 648.9952905811623, 650.4952304609219, 651.9951703406813, 653.4951102204409, 654.9950501002004, 656.4949899799599, 657.9949298597194, 659.494869739479, 660.9948096192385, 662.494749498998, 663.9946893787575, 665.4946292585171, 666.9945691382766, 668.4945090180361, 669.9944488977956, 671.4943887775552, 672.9943286573147, 674.4942685370742, 675.9942084168337, 677.4941482965933, 678.9940881763526, 680.4940280561123, 681.9939679358718, 683.4939078156314, 684.9938476953907, 686.4937875751502, 687.9937274549098, 689.4936673346693, 690.9936072144288, 692.4935470941883, 693.9934869739479, 695.4934268537074, 696.9933667334669, 698.4933066132264, 699.993246492986, 701.4931863727454, 702.993126252505, 704.4930661322645, 705.9930060120241, 707.4929458917835, 708.9928857715431, 710.4928256513026, 711.9927655310622, 713.4927054108216, 714.9926452905812, 716.4925851703407, 717.9925250501003, 719.4924649298597, 720.9924048096193, 722.4923446893788, 723.9922845691382, 725.4922244488978, 726.9921643286573, 728.4921042084169, 729.9920440881763, 731.4919839679359, 732.9919238476954, 734.491863727455, 735.9918036072144, 737.491743486974, 738.9916833667335, 740.491623246493, 741.9915631262525, 743.4915030060121, 744.9914428857716, 746.4913827655311, 747.9913226452906, 749.4912625250502, 750.9912024048097, 752.4911422845692, 753.9910821643286, 755.4910220440883, 756.9909619238477, 758.4909018036072, 759.9908416833667, 761.4907815631263, 762.9907214428857, 764.4906613226452, 765.9906012024048, 767.4905410821643, 768.9904809619238, 770.4904208416833, 771.9903607214429, 773.4903006012024, 774.9902404809619, 776.4901803607214, 777.990120240481, 779.4900601202405, 780.99])
+              .range(['#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#ffffb2ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#fed976ff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#feb24cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#fd8d3cff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#f03b20ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff', '#bd0026ff']);
+    
+
+    color_map_b76af910347695df404d752cd36fde26.x = d3.scale.linear()
+              .domain([32.52, 780.99])
+              .range([0, 450 - 50]);
+
+    color_map_b76af910347695df404d752cd36fde26.legend = L.control({position: 'topright'});
+    color_map_b76af910347695df404d752cd36fde26.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_b76af910347695df404d752cd36fde26.legend.addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+
+    color_map_b76af910347695df404d752cd36fde26.xAxis = d3.svg.axis()
+        .scale(color_map_b76af910347695df404d752cd36fde26.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([32.52, 157.26500000000001, 282.01, 406.755, 531.5, 656.245, 780.99]);
+
+    color_map_b76af910347695df404d752cd36fde26.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_b76af910347695df404d752cd36fde26.g = color_map_b76af910347695df404d752cd36fde26.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_b76af910347695df404d752cd36fde26.g.selectAll("rect")
+        .data(color_map_b76af910347695df404d752cd36fde26.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_b76af910347695df404d752cd36fde26.x(color_map_b76af910347695df404d752cd36fde26.color.domain()[i - 1]) : color_map_b76af910347695df404d752cd36fde26.x.range()[0],
+            x1: i < color_map_b76af910347695df404d752cd36fde26.color.domain().length ? color_map_b76af910347695df404d752cd36fde26.x(color_map_b76af910347695df404d752cd36fde26.color.domain()[i]) : color_map_b76af910347695df404d752cd36fde26.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_b76af910347695df404d752cd36fde26.g.call(color_map_b76af910347695df404d752cd36fde26.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("Desmatamento acumulado 2019\u20132025 (km\u00b2)");
+    
+            choropleth_6b242cef54ce587f12691d83a00dcc75.addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+        function geo_json_c9c7aef2981a21356a12f99694961bcc_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"fillOpacity": 0, "weight": 0};
+            }
+        }
+        function geo_json_c9c7aef2981a21356a12f99694961bcc_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#111827", "weight": 3};
+            }
+        }
+
+        function geo_json_c9c7aef2981a21356a12f99694961bcc_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_c9c7aef2981a21356a12f99694961bcc.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_c9c7aef2981a21356a12f99694961bcc_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_c9c7aef2981a21356a12f99694961bcc = L.geoJson(null, {
+                onEachFeature: geo_json_c9c7aef2981a21356a12f99694961bcc_onEachFeature,
+            
+                style: geo_json_c9c7aef2981a21356a12f99694961bcc_styler,
+            ...{
+}
+        });
+
+        function geo_json_c9c7aef2981a21356a12f99694961bcc_add (data) {
+            geo_json_c9c7aef2981a21356a12f99694961bcc
+                .addData(data);
+        }
+            geo_json_c9c7aef2981a21356a12f99694961bcc_add({"features": [{"geometry": {"coordinates": [[[-54.84802007295825, -3.002403143811197], [-56.0, -3.711645315174323], [-56.0, -2.0], [-54.70622985731794, -2.0], [-54.84802007295825, -3.002403143811197]]], "type": "Polygon"}, "id": "0", "properties": {"d2025": 11.6, "municipio": "Alto Anaj\u00e1", "pct_area": 0.5, "total_km2": 91.5, "var_2025_2019": 26.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.83894770259269, -5.072699738302936], [-55.28312567091532, -5.7088352456772], [-55.53133969339305, -6.138657327805247], [-56.0, -6.306540802576899], [-56.0, -4.973799044267899], [-55.83894770259269, -5.072699738302936]]], "type": "Polygon"}, "id": "1", "properties": {"d2025": 2.8, "municipio": "Alto Caruana", "pct_area": 0.5, "total_km2": 33.4, "var_2025_2019": -52.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.53133969339305, -6.138657327805247], [-55.21707909595191, -6.639061419635579], [-55.51664250376652, -7.024016597710842], [-56.0, -6.985477718561], [-56.0, -6.306540802576899], [-55.53133969339305, -6.138657327805247]]], "type": "Polygon"}, "id": "2", "properties": {"d2025": 7.6, "municipio": "Alto Marac\u00e1", "pct_area": 1.4, "total_km2": 85.9, "var_2025_2019": -50.6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.35265607445034, -3.473631024472459], [-54.05920551141644, -4.080072920451611], [-54.065593586834765, -4.153623564736142], [-54.582331938663955, -4.671862717110844], [-54.67723304188744, -4.648588634911201], [-56.0, -3.791896179021126], [-56.0, -3.711645315174323], [-54.84802007295825, -3.002403143811197], [-54.35265607445034, -3.473631024472459]]], "type": "Polygon"}, "id": "3", "properties": {"d2025": 109.6, "municipio": "Alto Mirante", "pct_area": 2.5, "total_km2": 532.4, "var_2025_2019": 315.8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.84802007295825, -3.002403143811197], [-54.70622985731794, -2.0], [-53.57913908152577, -2.0], [-53.262549905314856, -2.657733491062822], [-53.4022244897305, -3.02168141506307], [-54.35265607445034, -3.473631024472459], [-54.84802007295825, -3.002403143811197]]], "type": "Polygon"}, "id": "4", "properties": {"d2025": 41.1, "municipio": "Alto Ouril\u00e2ndia", "pct_area": 1.1, "total_km2": 227.2, "var_2025_2019": 117.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.51664250376652, -7.024016597710842], [-55.31115495170394, -7.381648543890767], [-56.0, -7.856222328048791], [-56.0, -6.985477718561], [-55.51664250376652, -7.024016597710842]]], "type": "Polygon"}, "id": "5", "properties": {"d2025": 10.6, "municipio": "Alto Tapiri", "pct_area": 1.7, "total_km2": 78.5, "var_2025_2019": -12.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.31115495170394, -7.381648543890767], [-54.76390097543575, -7.520022224696502], [-54.71619078442331, -7.59848429388161], [-54.96935697243373, -8.420631113372174], [-56.0, -8.254121170058584], [-56.0, -7.856222328048791], [-55.31115495170394, -7.381648543890767]]], "type": "Polygon"}, "id": "6", "properties": {"d2025": 9.7, "municipio": "Bom Castanhal", "pct_area": 1.3, "total_km2": 147.8, "var_2025_2019": -67.7}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.96935697243373, -8.420631113372174], [-54.898946181163446, -8.52731956319445], [-54.860598774017404, -9.0], [-56.0, -9.0], [-56.0, -8.254121170058584], [-54.96935697243373, -8.420631113372174]]], "type": "Polygon"}, "id": "7", "properties": {"d2025": 10.2, "municipio": "Bom Esperan\u00e7a", "pct_area": 1.1, "total_km2": 97.8, "var_2025_2019": -40.1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.83894770259269, -5.072699738302936], [-54.67723304188744, -4.648588634911201], [-54.582331938663955, -4.671862717110844], [-54.576404583865134, -4.897886805173255], [-54.99923165231234, -5.668103834201871], [-55.28312567091532, -5.7088352456772], [-55.83894770259269, -5.072699738302936]]], "type": "Polygon"}, "id": "8", "properties": {"d2025": 5.2, "municipio": "Bom Ita\u00faba", "pct_area": 0.8, "total_km2": 73.9, "var_2025_2019": -64.7}, "type": "Feature"}, {"geometry": {"coordinates": [[[-56.0, -4.973799044267899], [-56.0, -3.791896179021126], [-54.67723304188744, -4.648588634911201], [-55.83894770259269, -5.072699738302936], [-56.0, -4.973799044267899]]], "type": "Polygon"}, "id": "9", "properties": {"d2025": 7.2, "municipio": "Bom Mirante", "pct_area": 0.7, "total_km2": 76.4, "var_2025_2019": -40.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.77717847589134, -6.772947771959778], [-55.21707909595191, -6.639061419635579], [-55.53133969339305, -6.138657327805247], [-55.28312567091532, -5.7088352456772], [-54.99923165231234, -5.668103834201871], [-54.91463895339589, -5.726658703103322], [-54.63879665110421, -6.142472210177447], [-54.672283245174185, -6.677333009188836], [-54.77717847589134, -6.772947771959778]]], "type": "Polygon"}, "id": "10", "properties": {"d2025": 18.6, "municipio": "Bom Tapiri", "pct_area": 2.1, "total_km2": 169.1, "var_2025_2019": 53.8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.672283245174185, -6.677333009188836], [-53.78317469066682, -6.693385260592883], [-53.78347310824533, -6.698920294466688], [-54.756151527894936, -7.330896701876987], [-54.77717847589134, -6.772947771959778], [-54.672283245174185, -6.677333009188836]]], "type": "Polygon"}, "id": "11", "properties": {"d2025": 2.8, "municipio": "Bom Xingu Verde", "pct_area": 1.0, "total_km2": 37.8, "var_2025_2019": -59.6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-55.51664250376652, -7.024016597710842], [-55.21707909595191, -6.639061419635579], [-54.77717847589134, -6.772947771959778], [-54.756151527894936, -7.330896701876987], [-54.76390097543575, -7.520022224696502], [-55.31115495170394, -7.381648543890767], [-55.51664250376652, -7.024016597710842]]], "type": "Polygon"}, "id": "12", "properties": {"d2025": 17.9, "municipio": "Campo Aurora", "pct_area": 2.5, "total_km2": 141.7, "var_2025_2019": -2.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.91463895339589, -5.726658703103322], [-54.25858350125325, -5.673649250828674], [-54.121302758853105, -5.821147538871743], [-54.15187953961112, -6.119560296727758], [-54.63879665110421, -6.142472210177447], [-54.91463895339589, -5.726658703103322]]], "type": "Polygon"}, "id": "13", "properties": {"d2025": 8.5, "municipio": "Campo Castanhal", "pct_area": 2.1, "total_km2": 70.0, "var_2025_2019": -8.7}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.576404583865134, -4.897886805173255], [-54.116618527271534, -5.297689468770574], [-54.25858350125325, -5.673649250828674], [-54.91463895339589, -5.726658703103322], [-54.99923165231234, -5.668103834201871], [-54.576404583865134, -4.897886805173255]]], "type": "Polygon"}, "id": "14", "properties": {"d2025": 6.2, "municipio": "Campo Jord\u00e3o", "pct_area": 1.1, "total_km2": 59.2, "var_2025_2019": -35.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.576404583865134, -4.897886805173255], [-54.582331938663955, -4.671862717110844], [-54.065593586834765, -4.153623564736142], [-53.351625736833526, -4.866303152590886], [-53.36239053218872, -5.321352249913883], [-53.393951877007886, -5.341947924158807], [-54.116618527271534, -5.297689468770574], [-54.576404583865134, -4.897886805173255]]], "type": "Polygon"}, "id": "15", "properties": {"d2025": 36.3, "municipio": "Campo Juruti", "pct_area": 1.9, "total_km2": 220.8, "var_2025_2019": 62.6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.83308556557645, -6.44091711302053], [-53.61292003176662, -5.914865669465614], [-52.78481706352723, -6.513186738597622], [-53.777766273323095, -6.685319898135743], [-53.83308556557645, -6.44091711302053]]], "type": "Polygon"}, "id": "16", "properties": {"d2025": 3.1, "municipio": "Campo Murici", "pct_area": 0.6, "total_km2": 32.5, "var_2025_2019": -13.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777766273323095, -6.685319898135743], [-53.78317469066682, -6.693385260592883], [-54.672283245174185, -6.677333009188836], [-54.63879665110421, -6.142472210177447], [-54.15187953961112, -6.119560296727758], [-53.83308556557645, -6.44091711302053], [-53.777766273323095, -6.685319898135743]]], "type": "Polygon"}, "id": "17", "properties": {"d2025": 8.2, "municipio": "Campo Xingu Verde", "pct_area": 1.2, "total_km2": 59.8, "var_2025_2019": 38.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.25858350125325, -5.673649250828674], [-54.116618527271534, -5.297689468770574], [-53.393951877007886, -5.341947924158807], [-53.57840791508229, -5.646775663128498], [-54.121302758853105, -5.821147538871743], [-54.25858350125325, -5.673649250828674]]], "type": "Polygon"}, "id": "18", "properties": {"d2025": 10.6, "municipio": "Nova Buriti", "pct_area": 1.5, "total_km2": 52.2, "var_2025_2019": 128.0}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.756151527894936, -7.330896701876987], [-53.78347310824533, -6.698920294466688], [-53.777671747958706, -7.234175236102319], [-54.66179901183527, -7.596146646405995], [-54.71619078442331, -7.59848429388161], [-54.76390097543575, -7.520022224696502], [-54.756151527894936, -7.330896701876987]]], "type": "Polygon"}, "id": "19", "properties": {"d2025": 5.4, "municipio": "Nova Caruana", "pct_area": 0.9, "total_km2": 46.7, "var_2025_2019": -25.0}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777766273323095, -6.685319898135743], [-52.78481706352723, -6.513186738597622], [-52.714326347853756, -6.508809824710274], [-52.78378454757167, -7.363076922583833], [-53.551525057343966, -7.50890590453631], [-53.777671747958706, -7.234175236102319], [-53.78347310824533, -6.698920294466688], [-53.78317469066682, -6.693385260592883], [-53.777766273323095, -6.685319898135743]]], "type": "Polygon"}, "id": "20", "properties": {"d2025": 49.2, "municipio": "Nova Castanhal", "pct_area": 3.0, "total_km2": 310.9, "var_2025_2019": 27.6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.15187953961112, -6.119560296727758], [-54.121302758853105, -5.821147538871743], [-53.57840791508229, -5.646775663128498], [-53.61292003176662, -5.914865669465614], [-53.83308556557645, -6.44091711302053], [-54.15187953961112, -6.119560296727758]]], "type": "Polygon"}, "id": "21", "properties": {"d2025": 2.2, "municipio": "Nova Mirante", "pct_area": 1.4, "total_km2": 45.5, "var_2025_2019": -83.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.777671747958706, -7.234175236102319], [-53.551525057343966, -7.50890590453631], [-53.61175741011002, -8.02828701119986], [-53.82373511800051, -8.07690397522816], [-54.66179901183527, -7.596146646405995], [-53.777671747958706, -7.234175236102319]]], "type": "Polygon"}, "id": "22", "properties": {"d2025": 36.6, "municipio": "Nova Ouril\u00e2ndia", "pct_area": 4.6, "total_km2": 292.2, "var_2025_2019": -2.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.71619078442331, -7.59848429388161], [-54.66179901183527, -7.596146646405995], [-53.82373511800051, -8.07690397522816], [-54.2324122251791, -8.457828159054555], [-54.898946181163446, -8.52731956319445], [-54.96935697243373, -8.420631113372174], [-54.71619078442331, -7.59848429388161]]], "type": "Polygon"}, "id": "23", "properties": {"d2025": 12.4, "municipio": "Nova Pacaj\u00e1", "pct_area": 1.3, "total_km2": 97.8, "var_2025_2019": 22.8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.30416820030515, -8.666106758299783], [-49.98059443440033, -8.328536002555573], [-49.662762016847154, -8.204845687131161], [-48.49479637633284, -9.0], [-50.447940706472096, -9.0], [-50.30416820030515, -8.666106758299783]]], "type": "Polygon"}, "id": "24", "properties": {"d2025": 47.0, "municipio": "Porto Anaj\u00e1", "pct_area": 3.9, "total_km2": 415.4, "var_2025_2019": -6.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.898946181163446, -8.52731956319445], [-54.2324122251791, -8.457828159054555], [-53.670840078907275, -9.0], [-54.860598774017404, -9.0], [-54.898946181163446, -8.52731956319445]]], "type": "Polygon"}, "id": "25", "properties": {"d2025": 87.1, "municipio": "Porto Arari", "pct_area": 6.3, "total_km2": 371.0, "var_2025_2019": 234.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.82373511800051, -8.07690397522816], [-53.61175741011002, -8.02828701119986], [-52.713459288318546, -8.98053524600195], [-52.70867481010731, -9.0], [-53.670840078907275, -9.0], [-54.2324122251791, -8.457828159054555], [-53.82373511800051, -8.07690397522816]]], "type": "Polygon"}, "id": "26", "properties": {"d2025": 17.8, "municipio": "Porto Aurora", "pct_area": 1.9, "total_km2": 186.4, "var_2025_2019": -38.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.05920551141644, -4.080072920451611], [-53.07200745069514, -3.703519927779701], [-52.24110202668432, -3.846272452319641], [-52.443507291593846, -4.319364090017584], [-53.351625736833526, -4.866303152590886], [-54.065593586834765, -4.153623564736142], [-54.05920551141644, -4.080072920451611]]], "type": "Polygon"}, "id": "27", "properties": {"d2025": 5.9, "municipio": "Porto Caruana", "pct_area": 0.5, "total_km2": 81.0, "var_2025_2019": -60.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.393951877007886, -5.341947924158807], [-53.36239053218872, -5.321352249913883], [-52.321667922443964, -5.965652871906334], [-52.324900747487405, -6.141074831937395], [-52.714326347853756, -6.508809824710274], [-52.78481706352723, -6.513186738597622], [-53.61292003176662, -5.914865669465614], [-53.57840791508229, -5.646775663128498], [-53.393951877007886, -5.341947924158807]]], "type": "Polygon"}, "id": "28", "properties": {"d2025": 46.5, "municipio": "Porto Jord\u00e3o", "pct_area": 2.4, "total_km2": 243.3, "var_2025_2019": 141.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.49085053583651, -7.743785417537139], [-52.07684957858599, -7.583600713626992], [-51.60976955247432, -7.945068656383233], [-51.520964777971884, -9.0], [-52.70867481010731, -9.0], [-52.713459288318546, -8.98053524600195], [-52.49085053583651, -7.743785417537139]]], "type": "Polygon"}, "id": "29", "properties": {"d2025": 40.8, "municipio": "Porto Mirante", "pct_area": 2.3, "total_km2": 376.2, "var_2025_2019": -24.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.713459288318546, -8.98053524600195], [-53.61175741011002, -8.02828701119986], [-53.551525057343966, -7.50890590453631], [-52.78378454757167, -7.363076922583833], [-52.49085053583651, -7.743785417537139], [-52.713459288318546, -8.98053524600195]]], "type": "Polygon"}, "id": "30", "properties": {"d2025": 190.3, "municipio": "Porto Xingu Verde", "pct_area": 5.8, "total_km2": 781.0, "var_2025_2019": 228.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.330257324840744, -2.965507822097724], [-53.262549905314856, -2.657733491062822], [-53.57913908152577, -2.0], [-52.60484235773096, -2.0], [-52.330257324840744, -2.965507822097724]]], "type": "Polygon"}, "id": "31", "properties": {"d2025": 6.7, "municipio": "Rio Arari", "pct_area": 0.7, "total_km2": 59.6, "var_2025_2019": -31.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-54.35265607445034, -3.473631024472459], [-53.4022244897305, -3.02168141506307], [-53.07200745069514, -3.703519927779701], [-54.05920551141644, -4.080072920451611], [-54.35265607445034, -3.473631024472459]]], "type": "Polygon"}, "id": "32", "properties": {"d2025": 13.2, "municipio": "Rio Mirante", "pct_area": 1.2, "total_km2": 108.2, "var_2025_2019": 23.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.262549905314856, -2.657733491062822], [-52.330257324840744, -2.965507822097724], [-51.875121201836556, -3.348023350169607], [-51.828247491101756, -3.545281783259419], [-51.841921294118684, -3.560909765413578], [-52.24110202668432, -3.846272452319641], [-53.07200745069514, -3.703519927779701], [-53.4022244897305, -3.02168141506307], [-53.262549905314856, -2.657733491062822]]], "type": "Polygon"}, "id": "33", "properties": {"d2025": 19.6, "municipio": "Rio Tucum\u00e3", "pct_area": 1.2, "total_km2": 165.0, "var_2025_2019": -28.7}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.324900747487405, -6.141074831937395], [-51.931851198196284, -6.481161171839009], [-51.6957153555289, -7.053230812375381], [-52.07684957858599, -7.583600713626992], [-52.49085053583651, -7.743785417537139], [-52.78378454757167, -7.363076922583833], [-52.714326347853756, -6.508809824710274], [-52.324900747487405, -6.141074831937395]]], "type": "Polygon"}, "id": "34", "properties": {"d2025": 14.3, "municipio": "Santa Cumaru", "pct_area": 1.9, "total_km2": 262.6, "var_2025_2019": -75.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-53.36239053218872, -5.321352249913883], [-53.351625736833526, -4.866303152590886], [-52.443507291593846, -4.319364090017584], [-52.09462254198713, -5.652588795783724], [-52.321667922443964, -5.965652871906334], [-53.36239053218872, -5.321352249913883]]], "type": "Polygon"}, "id": "35", "properties": {"d2025": 44.6, "municipio": "Santa Ita\u00faba", "pct_area": 2.0, "total_km2": 293.3, "var_2025_2019": 27.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.24110202668432, -3.846272452319641], [-51.841921294118684, -3.560909765413578], [-51.47785869499539, -5.143913864682414], [-51.813167354711815, -5.532600425701794], [-52.09462254198713, -5.652588795783724], [-52.443507291593846, -4.319364090017584], [-52.24110202668432, -3.846272452319641]]], "type": "Polygon"}, "id": "36", "properties": {"d2025": 6.9, "municipio": "Santa Mirante", "pct_area": 1.1, "total_km2": 159.8, "var_2025_2019": -74.0}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.875121201836556, -3.348023350169607], [-52.330257324840744, -2.965507822097724], [-52.60484235773096, -2.0], [-51.44913192552486, -2.0], [-51.875121201836556, -3.348023350169607]]], "type": "Polygon"}, "id": "37", "properties": {"d2025": 18.9, "municipio": "Santa Xingu Verde", "pct_area": 1.7, "total_km2": 197.0, "var_2025_2019": 21.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-52.09462254198713, -5.652588795783724], [-51.813167354711815, -5.532600425701794], [-50.79776274022428, -5.912256120598141], [-50.740202552390485, -6.147094425607096], [-50.86352708460841, -6.334119927261607], [-51.931851198196284, -6.481161171839009], [-52.324900747487405, -6.141074831937395], [-52.321667922443964, -5.965652871906334], [-52.09462254198713, -5.652588795783724]]], "type": "Polygon"}, "id": "38", "properties": {"d2025": 16.5, "municipio": "Serra Aurora", "pct_area": 1.0, "total_km2": 126.6, "var_2025_2019": 34.1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.63728724534057, -3.310827295429819], [-50.25867343935261, -3.825264660357001], [-51.828247491101756, -3.545281783259419], [-51.875121201836556, -3.348023350169607], [-51.44913192552486, -2.0], [-49.28284347806988, -2.0], [-49.63728724534057, -3.310827295429819]]], "type": "Polygon"}, "id": "39", "properties": {"d2025": 71.7, "municipio": "Serra Bacuri", "pct_area": 1.5, "total_km2": 666.5, "var_2025_2019": -14.8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.841921294118684, -3.560909765413578], [-51.828247491101756, -3.545281783259419], [-50.25867343935261, -3.825264660357001], [-50.266589477805006, -4.673481679869554], [-50.38679320013367, -4.869645829211153], [-51.47785869499539, -5.143913864682414], [-51.841921294118684, -3.560909765413578]]], "type": "Polygon"}, "id": "40", "properties": {"d2025": 34.8, "municipio": "Serra Cumaru", "pct_area": 1.8, "total_km2": 412.1, "var_2025_2019": -47.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.6957153555289, -7.053230812375381], [-51.132437725320635, -7.292549924850514], [-51.108517324745534, -7.492064144567959], [-51.60976955247432, -7.945068656383233], [-52.07684957858599, -7.583600713626992], [-51.6957153555289, -7.053230812375381]]], "type": "Polygon"}, "id": "41", "properties": {"d2025": 67.1, "municipio": "Serra Esperan\u00e7a", "pct_area": 5.3, "total_km2": 316.4, "var_2025_2019": 220.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.6957153555289, -7.053230812375381], [-51.931851198196284, -6.481161171839009], [-50.86352708460841, -6.334119927261607], [-50.794254957399296, -7.017511507846024], [-51.132437725320635, -7.292549924850514], [-51.6957153555289, -7.053230812375381]]], "type": "Polygon"}, "id": "42", "properties": {"d2025": 29.5, "municipio": "Serra Jatob\u00e1", "pct_area": 2.6, "total_km2": 234.6, "var_2025_2019": 0.6}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.39274889321879, -4.929610904099833], [-50.79776274022428, -5.912256120598141], [-51.813167354711815, -5.532600425701794], [-51.47785869499539, -5.143913864682414], [-50.38679320013367, -4.869645829211153], [-50.39274889321879, -4.929610904099833]]], "type": "Polygon"}, "id": "43", "properties": {"d2025": 12.7, "municipio": "Serra Jord\u00e3o", "pct_area": 0.9, "total_km2": 87.8, "var_2025_2019": 17.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.38679320013367, -4.869645829211153], [-50.266589477805006, -4.673481679869554], [-49.31719335533359, -5.279009003062921], [-49.09262558505093, -5.786654814740508], [-49.88846482887278, -6.024204256128313], [-50.39274889321879, -4.929610904099833], [-50.38679320013367, -4.869645829211153]]], "type": "Polygon"}, "id": "44", "properties": {"d2025": 46.6, "municipio": "Serra Pacaj\u00e1", "pct_area": 3.5, "total_km2": 382.8, "var_2025_2019": -17.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-51.108517324745534, -7.492064144567959], [-50.30416820030515, -8.666106758299783], [-50.447940706472096, -9.0], [-51.520964777971884, -9.0], [-51.60976955247432, -7.945068656383233], [-51.108517324745534, -7.492064144567959]]], "type": "Polygon"}, "id": "45", "properties": {"d2025": 71.0, "municipio": "Serra Piri\u00e1", "pct_area": 3.8, "total_km2": 601.4, "var_2025_2019": 0.9}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.794254957399296, -7.017511507846024], [-50.43231704112177, -7.085999870909556], [-50.16146276524256, -7.441773333770672], [-49.98059443440033, -8.328536002555573], [-50.30416820030515, -8.666106758299783], [-51.108517324745534, -7.492064144567959], [-51.132437725320635, -7.292549924850514], [-50.794254957399296, -7.017511507846024]]], "type": "Polygon"}, "id": "46", "properties": {"d2025": 118.4, "municipio": "S\u00e3o Arari", "pct_area": 5.6, "total_km2": 727.0, "var_2025_2019": 39.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.79776274022428, -5.912256120598141], [-50.39274889321879, -4.929610904099833], [-49.88846482887278, -6.024204256128313], [-50.08524094313279, -6.272471222983723], [-50.740202552390485, -6.147094425607096], [-50.79776274022428, -5.912256120598141]]], "type": "Polygon"}, "id": "47", "properties": {"d2025": 48.5, "municipio": "S\u00e3o Caruana", "pct_area": 4.0, "total_km2": 323.6, "var_2025_2019": 22.3}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.740202552390485, -6.147094425607096], [-50.08524094313279, -6.272471222983723], [-49.97640340443476, -6.582599521334639], [-50.43231704112177, -7.085999870909556], [-50.794254957399296, -7.017511507846024], [-50.86352708460841, -6.334119927261607], [-50.740202552390485, -6.147094425607096]]], "type": "Polygon"}, "id": "48", "properties": {"d2025": 150.5, "municipio": "S\u00e3o Cumaru", "pct_area": 9.3, "total_km2": 673.0, "var_2025_2019": 113.1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.52082206453053, -4.213137727419316], [-49.63728724534057, -3.310827295429819], [-49.28284347806988, -2.0], [-48.0, -2.0], [-48.0, -4.232479599546132], [-48.52082206453053, -4.213137727419316]]], "type": "Polygon"}, "id": "49", "properties": {"d2025": 49.4, "municipio": "S\u00e3o Igarap\u00e9", "pct_area": 1.3, "total_km2": 454.6, "var_2025_2019": -13.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.63728724534057, -3.310827295429819], [-48.52082206453053, -4.213137727419316], [-48.605134234947144, -4.456078700785763], [-49.31719335533359, -5.279009003062921], [-50.266589477805006, -4.673481679869554], [-50.25867343935261, -3.825264660357001], [-49.63728724534057, -3.310827295429819]]], "type": "Polygon"}, "id": "50", "properties": {"d2025": 15.4, "municipio": "S\u00e3o Ita\u00faba", "pct_area": 1.4, "total_km2": 349.2, "var_2025_2019": -82.2}, "type": "Feature"}, {"geometry": {"coordinates": [[[-50.43231704112177, -7.085999870909556], [-49.97640340443476, -6.582599521334639], [-49.70540848991787, -6.740800164347366], [-49.769864005215716, -7.099358496938743], [-50.16146276524256, -7.441773333770672], [-50.43231704112177, -7.085999870909556]]], "type": "Polygon"}, "id": "51", "properties": {"d2025": 7.9, "municipio": "S\u00e3o Marac\u00e1", "pct_area": 1.8, "total_km2": 75.7, "var_2025_2019": -41.1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.97640340443476, -6.582599521334639], [-50.08524094313279, -6.272471222983723], [-49.88846482887278, -6.024204256128313], [-49.09262558505093, -5.786654814740508], [-48.67477064137594, -6.069896148897218], [-49.28095337101126, -6.717961867941698], [-49.70540848991787, -6.740800164347366], [-49.97640340443476, -6.582599521334639]]], "type": "Polygon"}, "id": "52", "properties": {"d2025": 35.3, "municipio": "S\u00e3o Tapiri", "pct_area": 4.2, "total_km2": 434.3, "var_2025_2019": -46.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.31719335533359, -5.279009003062921], [-48.605134234947144, -4.456078700785763], [-48.34674307122961, -6.093064992802034], [-48.67477064137594, -6.069896148897218], [-49.09262558505093, -5.786654814740508], [-49.31719335533359, -5.279009003062921]]], "type": "Polygon"}, "id": "53", "properties": {"d2025": 66.8, "municipio": "S\u00e3o Tucum\u00e3", "pct_area": 4.1, "total_km2": 441.7, "var_2025_2019": 32.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.085877727729034, -7.733273695608961], [-48.71367550851514, -7.714219048940968], [-48.0, -8.97352242037091], [-48.0, -9.0], [-48.49479637633284, -9.0], [-49.662762016847154, -8.204845687131161], [-49.10627286470027, -7.744482378529653], [-49.085877727729034, -7.733273695608961]]], "type": "Polygon"}, "id": "54", "properties": {"d2025": 11.2, "municipio": "Vila Anaj\u00e1", "pct_area": 1.9, "total_km2": 244.0, "var_2025_2019": -83.8}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.10627286470027, -7.744482378529653], [-49.769864005215716, -7.099358496938743], [-49.70540848991787, -6.740800164347366], [-49.28095337101126, -6.717961867941698], [-49.085877727729034, -7.733273695608961], [-49.10627286470027, -7.744482378529653]]], "type": "Polygon"}, "id": "55", "properties": {"d2025": 12.6, "municipio": "Vila Bacuri", "pct_area": 2.7, "total_km2": 121.4, "var_2025_2019": -22.4}, "type": "Feature"}, {"geometry": {"coordinates": [[[-49.769864005215716, -7.099358496938743], [-49.10627286470027, -7.744482378529653], [-49.662762016847154, -8.204845687131161], [-49.98059443440033, -8.328536002555573], [-50.16146276524256, -7.441773333770672], [-49.769864005215716, -7.099358496938743]]], "type": "Polygon"}, "id": "56", "properties": {"d2025": 16.8, "municipio": "Vila Curu\u00e1", "pct_area": 1.8, "total_km2": 153.9, "var_2025_2019": -40.1}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.67477064137594, -6.069896148897218], [-48.34674307122961, -6.093064992802034], [-48.0, -6.205449326261982], [-48.0, -7.109317253703562], [-48.71367550851514, -7.714219048940968], [-49.085877727729034, -7.733273695608961], [-49.28095337101126, -6.717961867941698], [-48.67477064137594, -6.069896148897218]]], "type": "Polygon"}, "id": "57", "properties": {"d2025": 73.1, "municipio": "Vila Ouril\u00e2ndia", "pct_area": 2.0, "total_km2": 382.3, "var_2025_2019": 90.0}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.34674307122961, -6.093064992802034], [-48.605134234947144, -4.456078700785763], [-48.52082206453053, -4.213137727419316], [-48.0, -4.232479599546132], [-48.0, -6.205449326261982], [-48.34674307122961, -6.093064992802034]]], "type": "Polygon"}, "id": "58", "properties": {"d2025": 18.6, "municipio": "Vila Tapiri", "pct_area": 1.7, "total_km2": 193.8, "var_2025_2019": -49.5}, "type": "Feature"}, {"geometry": {"coordinates": [[[-48.71367550851514, -7.714219048940968], [-48.0, -7.109317253703562], [-48.0, -8.97352242037091], [-48.71367550851514, -7.714219048940968]]], "type": "Polygon"}, "id": "59", "properties": {"d2025": 20.4, "municipio": "Vila Xingu Verde", "pct_area": 1.9, "total_km2": 157.3, "var_2025_2019": -9.2}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c9c7aef2981a21356a12f99694961bcc.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["municipio", "total_km2", "pct_area", "d2025", "var_2025_2019"];
+    let aliases = ["Munic\u00edpio", "Acumulado 2019\u201325 (km\u00b2)", "% da \u00e1rea", "2025 (km\u00b2)", "Varia\u00e7\u00e3o 2019\u21922025 (%)"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+            
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_c9c7aef2981a21356a12f99694961bcc.addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var marker_be54b6aee9d53803e434c84c9cc00a0c = L.marker(
+                [-8.504411128600903, -52.895183844842094],
+                {
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var icon_ebb9f9fde62624971f2922ec0ea65196 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_be54b6aee9d53803e434c84c9cc00a0c.bindTooltip(
+                `<div>
+                     Top 5: Porto Xingu Verde
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_be54b6aee9d53803e434c84c9cc00a0c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_be54b6aee9d53803e434c84c9cc00a0c.setIcon(icon_ebb9f9fde62624971f2922ec0ea65196);
+            
+    
+            var marker_2ac8c1b4c30c5df98bcda1c9393fd088 = L.marker(
+                [-7.910300073561766, -50.44393962479943],
+                {
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var icon_ce5ac46c05f0ca2ee8830e090c0a4726 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_2ac8c1b4c30c5df98bcda1c9393fd088.bindTooltip(
+                `<div>
+                     Top 5: São Arari
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_2ac8c1b4c30c5df98bcda1c9393fd088.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2ac8c1b4c30c5df98bcda1c9393fd088.setIcon(icon_ce5ac46c05f0ca2ee8830e090c0a4726);
+            
+    
+            var marker_8e5dcb58f2019b2cd5a9bb914bafc1a3 = L.marker(
+                [-6.800055514590332, -50.49482189432169],
+                {
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var icon_8330f175df254a23bff01b087bbf3e24 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_8e5dcb58f2019b2cd5a9bb914bafc1a3.bindTooltip(
+                `<div>
+                     Top 5: São Cumaru
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8e5dcb58f2019b2cd5a9bb914bafc1a3.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8e5dcb58f2019b2cd5a9bb914bafc1a3.setIcon(icon_8330f175df254a23bff01b087bbf3e24);
+            
+    
+            var marker_c404c39ca8d62af6976e83607a6601b2 = L.marker(
+                [-2.6554136477149095, -50.55815737849888],
+                {
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var icon_6184cedf44164d31326566d2079b3d87 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_c404c39ca8d62af6976e83607a6601b2.bindTooltip(
+                `<div>
+                     Top 5: Serra Bacuri
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_c404c39ca8d62af6976e83607a6601b2.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c404c39ca8d62af6976e83607a6601b2.setIcon(icon_6184cedf44164d31326566d2079b3d87);
+            
+    
+            var marker_3216c85cb612ba9a1069de37a82f1560 = L.marker(
+                [-8.305587707341509, -51.06529224247964],
+                {
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+        
+    
+            var icon_9bc4647983366328fd3c1861506fd79b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "fire",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+            marker_3216c85cb612ba9a1069de37a82f1560.bindTooltip(
+                `<div>
+                     Top 5: Serra Piriá
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3216c85cb612ba9a1069de37a82f1560.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3216c85cb612ba9a1069de37a82f1560.setIcon(icon_9bc4647983366328fd3c1861506fd79b);
+            
+    
+            var layer_control_c58ed7ebf01e63d2095612f8741f1305_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_43e6b5f4ff4bb09edb8a22bc6d947cbd,
+                },
+                overlays :  {
+                    "Desmatamento acumulado" : choropleth_6b242cef54ce587f12691d83a00dcc75,
+                    "Detalhes" : geo_json_c9c7aef2981a21356a12f99694961bcc,
+                },
+            };
+            let layer_control_c58ed7ebf01e63d2095612f8741f1305 = L.control.layers(
+                layer_control_c58ed7ebf01e63d2095612f8741f1305_layers.base_layers,
+                layer_control_c58ed7ebf01e63d2095612f8741f1305_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_538db5475d20055f01f05d0cb8a2fd70);
+
+        
+</script>
+</html>
