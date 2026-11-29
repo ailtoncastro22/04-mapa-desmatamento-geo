@@ -6,7 +6,7 @@ Painel geográfico do desmatamento anual (2019–2025) em **60 municípios** de 
 
 ![Mapas](outputs/mapa_estatico.png)
 
-## 🎯 Problema
+## 🎯 Desafio
 Órgãos ambientais precisam **priorizar fiscalização**. Olhar só o total absoluto favorece municípios grandes; por isso o painel mostra também o **% da área desmatada** e a **variação 2019→2025**, revelando onde o problema está acelerando.
 
 ## 🗂️ Dados
