@@ -7,6 +7,9 @@ import geopandas as gpd
 import matplotlib.pyplot as plt
 import pandas as pd
 
+import cartografia as carto
+import estilo
+
 BASE = Path(__file__).resolve().parents[1]
 OUT = BASE / "outputs"
 
@@ -84,30 +87,71 @@ def mapa_interativo(gdf: gpd.GeoDataFrame) -> None:
     salvar_mapa(m, OUT / "mapa_desmatamento.html")
 
 
+def _classes(ax, gdf, coluna, bordas, cores, titulo, fmt):
+    """Mapa coroplético em classes fixas, com legenda em caixas (mais legível que uma barra contínua)."""
+    from matplotlib.patches import Patch
+
+    classe = pd.cut(gdf[coluna], bordas, labels=False, include_lowest=True)
+    gdf.plot(color=[cores[int(c)] for c in classe], ax=ax, edgecolor="white", linewidth=0.5)
+    rotulos = [f"{fmt(a)} a {fmt(b)}" for a, b in zip(bordas[:-1], bordas[1:])]
+    rotulos[0], rotulos[-1] = f"até {fmt(bordas[1])}", f"acima de {fmt(bordas[-2])}"
+    ax.legend(handles=[Patch(facecolor=c, edgecolor="#999", linewidth=0.3, label=r) for c, r in zip(cores, rotulos)],
+              title=titulo, loc="lower right", fontsize=7.5, title_fontsize=8, frameon=True, framealpha=0.92,
+              edgecolor="#ccc", alignment="left")
+
+
 def mapas_estaticos(gdf: gpd.GeoDataFrame) -> None:
-    fig, axes = plt.subplots(1, 2, figsize=(14, 6.5))
-    gdf.plot(column="total_km2", cmap="YlOrRd", legend=True, ax=axes[0], edgecolor="white", linewidth=0.4,
-             legend_kwds={"label": "km²", "shrink": 0.7})
-    axes[0].set_title("Desmatamento acumulado 2019–2025", loc="left", fontsize=13)
-    gdf.plot(column="var_2025_2019", cmap="RdYlGn_r", legend=True, ax=axes[1], edgecolor="white", linewidth=0.4,
-             vmin=-100, vmax=100, legend_kwds={"label": "%", "shrink": 0.7})
-    axes[1].set_title("Variação 2019 → 2025", loc="left", fontsize=13)
+    estilo.aplicar()
+    g = gdf.to_crs("EPSG:5880")  # SIRGAS 2000 / Brazil Polyconic: projeção oficial para mapas do Brasil
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7.2))
+    n = estilo.numero
+    _classes(axes[0], g, "total_km2", [0, 100, 200, 350, 500, 10_000],
+             ["#FBEFD3", "#F3C98B", "#E39351", "#C2562B", "#7B2412"], "Desmatamento (km²)", lambda v: n(v))
+    axes[0].set_title("Desmatamento acumulado 2019–2025")
+    _classes(axes[1], g, "var_2025_2019", [-1_000, -50, -15, 15, 50, 10_000],
+             ["#1F5E3F", "#8DB36B", "#EEEAD8", "#E39351", "#A8321C"], "Variação 2019 → 2025", lambda v: f"{n(v)}%")
+    axes[1].set_title("Variação do desmatamento: 2025 contra 2019")
     for ax in axes:
-        ax.set_axis_off()
-    fig.tight_layout()
+        for _, r in g.nlargest(5, "total_km2").iterrows():
+            c = r.geometry.representative_point()
+            ax.text(c.x, c.y, r["municipio"], ha="center", va="center", fontsize=7, fontweight="bold", color=carto.TINTA,
+                    path_effects=carto.HALO)
+        xmin, ymin, xmax, ymax = g.total_bounds
+        pad = (xmax - xmin) * 0.03
+        ax.set_xlim(xmin - pad, xmax + pad)
+        ax.set_ylim(ymin - pad, ymax + pad)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(False)
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+        for lado in ax.spines.values():
+            lado.set_visible(True)
+            lado.set_color(carto.TINTA)
+        carto.barra_escala(ax)
+    fig.text(0.01, 0.015, "Fonte: estilo PRODES/INPE (dados sintéticos para portfólio) · SIRGAS 2000 / Brazil Polyconic · "
+             "rótulos: 5 municípios com mais desmatamento", fontsize=7.5, color="#666")
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    for ax in axes:
+        carto.norte(fig, ax, 0.09)
     fig.savefig(OUT / "mapa_estatico.png", dpi=150)
+    plt.close(fig)
 
     anual = gdf[[c for c in gdf.columns if c.startswith("d20")]].sum()
     anual.index = [int(c[1:]) for c in anual.index]
     fig, ax = plt.subplots(figsize=(9, 4.5))
-    ax.bar(anual.index, anual.values, color="#b45309")
+    cores = [estilo.TERRA if v == anual.max() else "#D9B79A" for v in anual.values]
+    ax.bar(anual.index, anual.values, color=cores, width=0.7)
     for x, y in anual.items():
-        ax.text(x, y, f"{y:,.0f}".replace(",", "."), ha="center", va="bottom", fontsize=10)
-    ax.set_title("Desmatamento anual na região (km²)", loc="left")
-    ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.text(x, y, n(y), ha="center", va="bottom", fontsize=10, color=estilo.TINTA,
+                fontweight="bold" if y == anual.max() else "normal")
+    ax.set_title("Desmatamento anual na região (km²): pico em 2021")
+    ax.spines[["left"]].set_visible(False)
     ax.set_yticks([])
+    ax.grid(False)
     fig.tight_layout()
     fig.savefig(OUT / "serie_anual.png", dpi=150)
+    plt.close(fig)
 
 
 def main() -> None:
