@@ -1,5 +1,7 @@
 # 🌳 Mapa Interativo de Desmatamento por Município
 
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
 Painel geográfico do desmatamento anual (2019–2025) em **60 municípios** de uma região da Amazônia: mapa coroplético interativo, ranking dos municípios mais críticos e tendência de cada um.
 
 🗺️ **[Abrir o mapa interativo](https://ailtoncastro22.github.io/mapas/mapa_desmatamento.html)** (passe o mouse sobre os municípios)
