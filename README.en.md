@@ -4,7 +4,7 @@
 
 Geographic dashboard of annual deforestation (2019–2025) in **60 municipalities** of an Amazon region: interactive choropleth map, ranking of the most critical municipalities and the trend of each one.
 
-🗺️ **[Open the interactive map](https://ailtoncastro22.github.io/mapas/mapa_desmatamento.html)** (hover over the municipalities)
+🗺️ **[Open the interactive map](https://ailtoncastro22.github.io/mapas/mapa_desmatamento.html?lang=en)** (hover over the municipalities)
 
 ![Maps](outputs/mapa_estatico.png)
 
@@ -48,4 +48,4 @@ Open `outputs/mapa_desmatamento.html` in the browser.
 ## 🛠️ Technologies
 Python · GeoPandas · Shapely · Folium (Leaflet) · Matplotlib · Map projections
 
-> The maps, charts and code are in Portuguese, the language of the original audience; this page summarizes the project in English.
+> The code and the static charts and maps are in Portuguese, the language of the original audience; the interactive demo can be switched to English, and this page summarizes the project in English.
